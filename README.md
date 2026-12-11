@@ -62,7 +62,7 @@ It holds two sets of reference values, because RDKit 2025.09.4 changed the atom 
 | 2022.03.5, 2023.09.6, 2024.03.5, 2025.09.3 | `before_2025_09_4` |
 | 2025.09.4, 2025.09.6, 2026.03.6, 2026.09.2, 2026.09.3 | `from_2025_09_4` |
 
-A passing test covers these six molecules. Other molecules can still differ between two releases of the same row, for example when RDKit changes the canonical SMILES of a molecule.
+A passing test covers these six molecules. Other molecules can still differ between two releases of the same row.
 
 ## Installing MAPC
 
