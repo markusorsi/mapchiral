@@ -13,7 +13,7 @@ setup(
         description=DESCRIPTION,
         long_description=LONG_DESCRIPTION,
         packages=find_packages(),
-        install_requires=[], 
+        install_requires=['numpy', 'rdkit>=2022.3.5'], 
         keywords=['cheminformatics', 'mapchiral', 'fingerprint'],
         classifiers= [
             "Development Status :: 3 - Alpha",

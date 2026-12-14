@@ -45,6 +45,25 @@ You will need following prerequisites:
 * [RDKit](https://www.rdkit.org)
 * [NumPy](https://numpy.org)
 
+### RDKit release and fingerprint values
+
+The shingles are SMILES strings that RDKit writes for fragments of the molecule. They can change with the RDKit release, and the fingerprint changes with them. Fingerprints should therefore be compared only when they were computed with RDKit releases that give the same shingles.
+
+The test in `tests/test_reference.py` stores the expected shingles and fingerprints of six molecules and fails if the installed RDKit gives different ones:
+
+```console
+python -m pytest tests
+```
+
+It holds two sets of reference values, because RDKit 2025.09.4 changed the atom order of the fragments returned by `PathToSubmol`:
+
+| RDKit releases checked | Reference set |
+| --- | --- |
+| 2022.03.5, 2023.09.6, 2024.03.5, 2025.09.3 | `before_2025_09_4` |
+| 2025.09.4, 2025.09.6, 2026.03.6, 2026.09.2, 2026.09.3 | `from_2025_09_4` |
+
+A passing test covers these six molecules. Other molecules can still differ between two releases of the same row.
+
 ## Installing MAPC
 
 #### **Installing via GitHub**
